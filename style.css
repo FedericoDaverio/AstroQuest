@@ -30,3 +30,56 @@ body>main{padding:clamp(8px,2vh,20px) clamp(10px,3vw,30px)}
 @media(max-height:520px){.hero h1{font-size:28px}.hero p{font-size:13px}.hero .local,.hero small{display:none}.cardBody p{display:none}.quiz h2{font-size:17px;margin:5px 0}.choice{min-height:30px;padding:5px}.choice img{height:25px;width:25px}.mapNote{font-size:10px}.mapPrompt,.mapFeedback{padding:5px 9px}}
 .heroCopy{min-height:0;max-height:100%;overflow:auto;overscroll-behavior:contain}
 @media(max-width:700px){#welcome .hero{grid-template-rows:minmax(55px,1fr) minmax(0,auto)}}
+
+/* Balanced full-viewport layout: navigation/settings only in the mission menu.
+   Game surfaces use the available width; artwork preserves its proportions. */
+body:has(#menu[hidden])>header{display:none!important}
+body:has(#game:not([hidden]))>footer{display:none!important}
+body>main:not([hidden]){width:100%;max-width:none;min-width:0}
+#welcome{padding:clamp(8px,1.6vw,26px)}
+#welcome .hero{max-width:none;width:100%;margin:0}
+#menu{max-width:none;display:flex;flex-direction:column;justify-content:center;padding:clamp(10px,2.1vw,36px)}
+#menu>.menuTop,#menu>.menu-heading,#menu>.menuHead,#menu>.overview{width:100%;max-width:1480px;margin-inline:auto}
+#menu>.modes,#menu>.cards{width:100%;max-width:1480px;margin-inline:auto;gap:clamp(10px,1.4vw,22px)}
+@media(min-width:1101px) and (min-height:630px){
+ #menu>.modes,#menu>.cards{flex:0 1 auto;height:clamp(290px,62dvh,510px)}
+}
+@media(max-width:700px){#menu{justify-content:flex-start;padding:10px 12px}#menu>.modes,#menu>.cards{gap:8px}}
+/* In exceptional narrow/short viewports, only the relevant inner panel scrolls. */
+.mission-status{flex:none;min-width:0;max-width:100%;overflow-wrap:anywhere}
+.mission-status p,.mission-status h2,.mission-status h3{margin:0}
+.mission-status button{flex-shrink:0}
+/* A single question/result band above every mission, including the sky. */
+#game:not([hidden]){max-width:none;width:100%;padding:0;gap:0}
+#game .gameHead{background:var(--panel);border-bottom:1px solid var(--line);padding:8px clamp(12px,2vw,30px);margin:0}
+#game .gameHead h1{font-size:clamp(18px,2.4vw,30px);margin:0}
+#gameSettings{margin-top:4px}
+#missionPrompt{display:flex;align-items:center;gap:clamp(10px,1.6vw,22px);padding:10px clamp(12px,2vw,30px);background:var(--panel2,var(--panel));border-bottom:1px solid var(--line)}
+#missionPrompt .promptCopy{min-width:0;flex:1}
+#missionPrompt h2{font-size:clamp(18px,2.3vh,27px);line-height:1.25;margin:2px 0}
+#missionPrompt p{margin:0;font-size:12px;line-height:1.3;color:var(--muted)}
+#missionPrompt .promptResult{flex:1;min-width:0;font-size:clamp(13px,1.9vh,17px);line-height:1.35;max-height:18dvh;overflow:auto}
+#missionPrompt .promptResult:empty{display:none}
+#missionPrompt .primary,#missionPrompt .quiet{padding:9px 14px;white-space:nowrap}
+#missionPrompt .goodText{color:var(--correct);font-weight:700}
+#missionPrompt .badText{color:var(--wrong);font-weight:650}
+#statsPanel{margin:0 12px 4px}
+#playArea{padding:0;width:100%;min-height:0}
+#game .quiz{max-width:1180px;width:min(100% - 30px,1180px);margin:auto;padding:clamp(16px,3vw,36px)}
+#game .quizGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,1.5vw,22px)}
+#game .choice{min-height:clamp(70px,12vh,140px);padding:clamp(12px,2vw,24px);font-size:clamp(15px,2.5vh,22px)}
+#game .choice img{width:clamp(48px,10vh,100px);height:clamp(48px,10vh,100px)}
+#game .mapStage{border-radius:0;border:0;background:radial-gradient(ellipse at 50% 50%,#142844 0,#071327 70%);width:100%;max-width:none}
+#game .mapScroll{width:100%;container-type:size}
+#game .solarScene{width:100%;height:100%;max-height:100%;aspect-ratio:auto;border-radius:0}
+#game .solarScene canvas{width:100%;height:100%}
+#game .planet{min-width:22px;min-height:22px;aspect-ratio:1}
+#game .skyScene{width:100%;max-width:none;container-type:size;background:radial-gradient(circle at 50% 50%,#142844 0,#071327 70%)}
+#game .skyScene canvas{width:min(100%,calc(100cqh * 790 / 630));height:auto;aspect-ratio:790/630;max-height:100%}
+#game .mapNote{padding:5px 15px;text-align:center;font-size:11px}
+@media(min-width:1101px){#menu .cards{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:1fr}.cardBody{padding:18px}.heroCopy{max-width:740px}}
+@media(max-width:700px){#game .gameHead{padding:6px 10px}#missionPrompt{padding:6px 10px;flex-wrap:wrap;gap:5px}#missionPrompt .promptCopy{flex-basis:55%}#missionPrompt h2{font-size:17px}#missionPrompt .promptResult{font-size:13px;flex-basis:50%}#missionPrompt .primary,#missionPrompt .quiet{font-size:12px;padding:6px 9px}#game .quiz{width:calc(100% - 16px);padding:10px}#game .choice{min-height:52px;padding:8px;font-size:14px}#game .choice img{width:35px;height:35px}#game .quizGrid{gap:8px}}
+@media(max-width:700px){#game .solarScene{height:auto;aspect-ratio:1000/600}}
+/* Preserve native proportions of every planet image; only the orbit paths
+   are reprojected to the available landscape diagram. */
+#game .planet img{object-fit:contain}
