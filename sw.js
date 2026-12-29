@@ -1,0 +1,5 @@
+const CACHE='astroquest-v1';
+const ASSETS=["./", "index.html", "style.css", "data.js", "ui.js", "app.js", "quest-config.js", "quest-tracker.js", "manifest.webmanifest", "assets/asteroid.png", "assets/earth.png", "assets/icon-192.png", "assets/icon-512.png", "assets/jupiter.png", "assets/mars.png", "assets/mercury.png", "assets/meteorite.png", "assets/neptune.png", "assets/saturn.png", "assets/sun.png", "assets/uranus.png", "assets/venus.png"];
+self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting())));
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('astroquest-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
+self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==self.location.origin)return;e.respondWith(caches.match(e.request).then(c=>c||fetch(e.request).catch(()=>e.request.mode==='navigate'?caches.match('index.html'):Response.error())))});
