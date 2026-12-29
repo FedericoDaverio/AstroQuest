@@ -50,7 +50,26 @@
  window.addEventListener('online',flush);
  setInterval(()=>{tick();if(s&&Date.now()-lastSent>=15000){queue();lastSent=Date.now()}flush()},5000);
  document.addEventListener('DOMContentLoaded',()=>{
-  const c=document.getElementById('share');if(!c)return;
-  c.dataset.questConsent='1';c.addEventListener('change',()=>setConsent(c.checked));syncCheckboxes();ready=configured;flush();
+
+  const words={
+   es:['Privacidad y estadísticas','Cerrar','Compartir estadísticas de juego','Se envían a Quest Analytics el apodo, un identificador aleatorio, tipo de dispositivo, tiempo activo, juego, aciertos y errores. Solo administradores autorizados pueden consultarlos. No uses un nombre real. Puedes dejar de compartir aquí; se eliminan los envíos pendientes, no los datos ya recibidos.','Tu navegador solicita no compartir estadísticas.'],
+   en:['Privacy and statistics','Close','Share game statistics','Quest Analytics receives your nickname, random ID, device type, active play time, game, correct answers and errors. Only authorized administrators can access them. Do not use a real name. You can stop sharing here; pending uploads are removed, not data already received.','Your browser requests that statistics not be shared.'],
+   it:['Privacy e statistiche','Chiudi','Condividi statistiche di gioco','Quest Analytics riceve soprannome, ID casuale, tipo di dispositivo, tempo attivo, gioco, risposte corrette ed errori. Solo gli amministratori autorizzati possono consultarli. Non usare un nome reale. Puoi interrompere la condivisione qui; gli invii in coda vengono rimossi, non i dati già ricevuti.','Il browser chiede di non condividere statistiche.']
+  };
+  const form=document.querySelector('#welcome #nameForm');if(!form)return;
+  const dialog=document.createElement('dialog');dialog.id='questPrivacyDialog';dialog.setAttribute('aria-labelledby','questPrivacyTitle');dialog.dataset.noTranslate='1';
+  const heading=document.createElement('h2');heading.id='questPrivacyTitle';
+  const open=document.createElement('button');open.id='questPrivacyButton';open.type='button';open.dataset.noTranslate='1';open.setAttribute('aria-haspopup','dialog');
+  const close=document.createElement('button');close.type='button';close.addEventListener('click',()=>dialog.close());
+  open.addEventListener('click',()=>dialog.showModal());
+  dialog.addEventListener('close',()=>open.focus());
+  function labels(){const w=words[document.documentElement.lang]||words.es;heading.textContent=w[0];open.textContent=w[0];close.textContent=w[1];}
+  form.after(open);document.body.append(dialog);new MutationObserver(labels).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+
+  const privacy=document.getElementById('privacy'),c=document.getElementById('share');
+  if(!privacy||!c)return;
+  dialog.append(heading,privacy,close);
+  c.dataset.questConsent='1';c.addEventListener('change',()=>setConsent(c.checked));labels();syncCheckboxes();ready=configured;flush();
+
  });
 })();
