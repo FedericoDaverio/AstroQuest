@@ -294,3 +294,72 @@ universe.push(...[
 {"id":"u118","level":2,"q":{"es":"Identifica la respuesta: Es el límite donde la influencia del viento solar encuentra el medio interestelar circundante.","en":"Identify the answer: It is the boundary where the influence of the solar wind meets the surrounding interstellar medium.","it":"Identifica la risposta: È il confine dove l'influenza del vento solare incontra il mezzo interstellare circostante."},"answer":"0","choices":[{"id":"0","name":{"es":"Heliopausa","en":"Heliopause","it":"Eliopausa"}},{"id":"1","name":{"es":"Cinturón de Kuiper","en":"Kuiper Belt","it":"Fascia di Kuiper"}},{"id":"2","name":{"es":"Nube de Oort","en":"Oort Cloud","it":"Nube di Oort"}},{"id":"3","name":{"es":"Límite de Roche","en":"Roche limit","it":"Limite di Roche"}}],"detail":{"es":"Heliopausa: Es el límite donde la influencia del viento solar encuentra el medio interestelar circundante.","en":"Heliopause: It is the boundary where the influence of the solar wind meets the surrounding interstellar medium.","it":"Eliopausa: È il confine dove l'influenza del vento solare incontra il mezzo interstellare circostante."}},
 {"id":"u119","level":2,"q":{"es":"¿De qué estamos hablando? Es la distancia aproximada dentro de la cual las fuerzas de marea pueden desintegrar un satélite mantenido unido por su propia gravedad.","en":"What are we describing? It is the approximate distance within which tidal forces can disrupt a satellite held together by its own gravity.","it":"Di cosa stiamo parlando? È la distanza approssimativa entro cui le forze di marea possono disgregare un satellite tenuto insieme dalla propria gravità."},"answer":"0","choices":[{"id":"0","name":{"es":"Límite de Roche","en":"Roche limit","it":"Limite di Roche"}},{"id":"1","name":{"es":"Cinturón de Kuiper","en":"Kuiper Belt","it":"Fascia di Kuiper"}},{"id":"2","name":{"es":"Nube de Oort","en":"Oort Cloud","it":"Nube di Oort"}},{"id":"3","name":{"es":"Heliopausa","en":"Heliopause","it":"Eliopausa"}}],"detail":{"es":"Límite de Roche: Es la distancia aproximada dentro de la cual las fuerzas de marea pueden desintegrar un satélite mantenido unido por su propia gravedad.","en":"Roche limit: It is the approximate distance within which tidal forces can disrupt a satellite held together by its own gravity.","it":"Limite di Roche: È la distanza approssimativa entro cui le forze di marea possono disgregare un satellite tenuto insieme dalla propria gravità."}}
 ]);
+
+// Additional educational figures: rounded RA (hours) and declination (degrees).
+// Lines are simplified teaching figures, not official IAU boundaries.
+// Reference: https://openstax.org/books/astronomy/pages/l-the-constellations
+constellations.push(
+ C('ursamajor','Osa Mayor','Ursa Major','Orsa Maggiore',[[11.06,61.75],[11.03,56.38],[11.90,53.69],[12.26,57.03],[12.90,55.96],[13.40,54.93],[13.79,49.31]],[[0,1],[1,2],[2,3],[3,0],[3,4],[4,5],[5,6]]),
+ C('ursaminor','Osa Menor','Ursa Minor','Orsa Minore',[[2.53,89.26],[17.54,86.59],[16.77,82.04],[15.73,77.79],[14.85,74.16],[15.35,71.83],[16.29,75.75]],[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,3]]),
+ C('draco','Dragón','Draco','Dragone',[[17.94,51.49],[17.51,52.30],[17.15,65.71],[16.03,58.57],[15.42,58.97],[14.07,64.38],[12.56,69.79],[11.52,69.33]],[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7]]),
+ C('cepheus','Cefeo','Cepheus','Cefeo',[[21.31,62.59],[21.48,70.56],[23.66,77.63],[22.18,58.20],[22.83,66.20]],[[0,1],[1,2],[2,4],[4,3],[3,0]]),
+ C('cassiopeia','Casiopea','Cassiopeia','Cassiopea',[[0.15,59.15],[0.68,56.54],[0.95,60.72],[1.43,60.24],[1.91,63.67]],[[0,1],[1,2],[2,3],[3,4]]),
+ C('bootes','Boyero','Boötes','Boote',[[14.26,19.18],[14.75,27.07],[15.03,40.39],[15.41,37.38],[14.53,38.31],[13.91,18.40]],[[0,1],[1,3],[3,2],[2,4],[4,1],[0,5]]),
+ C('coronaborealis','Corona Boreal','Corona Borealis','Corona Boreale',[[15.46,29.11],[15.58,26.71],[15.71,26.30],[15.83,26.07],[15.96,29.85],[16.02,29.85]],[[0,1],[1,2],[2,3],[3,4],[4,5]]),
+ C('delphinus','Delfín','Delphinus','Delfino',[[20.66,15.91],[20.63,14.60],[20.78,16.12],[20.72,15.07],[20.55,11.30]],[[0,1],[1,3],[3,2],[2,0],[1,4]]),
+ C('sagitta','Flecha','Sagitta','Freccia',[[19.67,18.01],[19.68,17.48],[19.79,18.53],[19.98,19.49]],[[0,2],[1,2],[2,3]]),
+ C('pegasus','Pegaso','Pegasus','Pegaso',[[23.08,15.21],[23.06,28.08],[0.22,15.18],[0.14,29.09],[22.17,6.20],[21.74,9.88]],[[0,1],[1,3],[3,2],[2,0],[0,4],[4,5]]),
+ C('andromeda','Andrómeda','Andromeda','Andromeda',[[0.14,29.09],[0.66,30.86],[1.16,35.62],[2.07,42.33],[0.95,38.50]],[[0,1],[1,2],[2,3],[1,4]]),
+ C('perseus','Perseo','Perseus','Perseo',[[3.41,49.86],[3.08,53.51],[3.98,40.01],[3.14,44.86],[2.84,55.90],[3.96,35.79]],[[4,1],[1,0],[0,3],[3,2],[2,5]]),
+ C('aries','Aries','Aries','Ariete',[[2.12,23.46],[1.91,20.81],[1.89,19.29],[3.19,19.73]],[[2,1],[1,0],[0,3]]),
+ C('triangulum','Triángulo','Triangulum','Triangolo',[[1.88,29.58],[2.16,34.99],[2.29,33.85]],[[0,1],[1,2],[2,0]]),
+ C('canisminor','Can Menor','Canis Minor','Cane Minore',[[7.66,5.22],[7.45,8.29]],[[0,1]]),
+ C('lepus','Liebre','Lepus','Lepre',[[5.55,-17.82],[5.47,-20.76],[5.09,-22.37],[5.22,-16.21],[5.78,-14.82],[5.86,-20.88]],[[0,1],[1,2],[2,3],[3,0],[0,4],[4,5],[5,1]]),
+ C('leo','Leo','Leo','Leone',[[10.14,11.97],[10.33,19.84],[10.28,23.42],[9.76,23.77],[9.88,26.01],[11.82,14.57],[11.24,20.52]],[[0,1],[1,2],[2,4],[4,3],[0,5],[5,6],[6,1]]),
+ C('cancer','Cáncer','Cancer','Cancro',[[8.97,11.86],[8.74,18.15],[8.72,21.47],[8.78,28.76],[8.28,9.19]],[[0,1],[1,2],[2,3],[1,4]]),
+ C('virgo','Virgo','Virgo','Vergine',[[13.42,-11.16],[12.69,-1.45],[12.93,3.40],[13.04,10.96],[13.58,-0.60],[14.72,-5.66],[11.84,1.77]],[[0,1],[1,2],[2,3],[2,4],[4,5],[1,6]]),
+ C('ophiuchus','Ofiuco','Ophiuchus','Ofiuco',[[17.58,12.56],[17.72,4.57],[17.37,-25.00],[17.17,-15.73],[16.24,-3.69],[16.52,-16.61]],[[0,1],[1,2],[2,3],[3,5],[5,4],[4,0]]),
+ C('libra','Libra','Libra','Bilancia',[[14.85,-16.04],[15.28,-9.38],[15.59,-14.79],[15.07,-25.28]],[[0,1],[1,2],[2,3],[3,0]]),
+ C('vela','Velas','Vela','Vele',[[8.16,-47.34],[8.75,-54.71],[9.37,-55.01],[9.95,-54.57],[9.51,-40.47],[10.78,-49.42]],[[0,1],[1,2],[2,3],[3,5],[5,4],[4,0]]),
+ C('volans','Pez Volador','Volans','Pesce Volante',[[9.04,-66.40],[8.43,-66.14],[7.15,-70.50],[7.29,-67.96],[7.70,-72.61]],[[0,1],[1,3],[3,2],[2,4],[4,0]]),
+ C('pictor','Pintor','Pictor','Pittore',[[6.80,-61.94],[5.79,-51.07],[5.83,-56.17]],[[0,2],[2,1]]),
+ C('dorado','Dorado','Dorado','Dorado',[[4.57,-55.05],[5.56,-62.49],[5.74,-65.74],[6.15,-67.15]],[[0,1],[1,2],[2,3]]),
+ C('reticulum','Retículo','Reticulum','Reticolo',[[4.24,-62.47],[3.74,-64.81],[4.27,-59.30],[4.10,-64.21]],[[0,1],[1,3],[3,2],[2,0]]),
+ C('hydrus','Hidra Macho','Hydrus','Idra Maschio',[[1.98,-61.57],[0.43,-77.25],[3.79,-74.24],[2.36,-68.66]],[[0,3],[3,2],[2,1],[1,0]]),
+ C('tucana','Tucán','Tucana','Tucano',[[22.31,-60.26],[0.53,-62.96],[23.29,-58.24],[23.96,-64.88]],[[0,2],[2,1],[1,3],[3,0]]),
+ C('phoenix','Fénix','Phoenix','Fenice',[[0.44,-42.31],[1.10,-46.72],[1.47,-43.32],[0.16,-45.75],[1.52,-49.07]],[[0,1],[1,2],[2,4],[4,1],[0,3]]),
+ C('grus','Grulla','Grus','Gru',[[22.14,-46.96],[22.71,-46.88],[21.90,-37.37],[22.49,-43.50],[23.17,-45.25]],[[0,1],[1,3],[3,2],[1,4]]),
+ C('musca','Mosca','Musca','Mosca',[[12.62,-69.14],[12.77,-68.11],[12.54,-72.13],[13.04,-71.55],[12.29,-67.96]],[[0,1],[1,3],[3,2],[2,0],[0,4]]),
+ C('triangulumaustrale','Triángulo Austral','Triangulum Australe','Triangolo Australe',[[16.81,-69.03],[15.92,-63.43],[15.32,-68.68]],[[0,1],[1,2],[2,0]]),
+ C('lupus','Lobo','Lupus','Lupo',[[14.70,-47.39],[14.98,-43.13],[15.59,-41.17],[15.36,-36.26],[15.20,-48.74]],[[0,1],[1,2],[2,3],[2,4],[4,0]]),
+ C('coronaaustralis','Corona Austral','Corona Australis','Corona Australe',[[19.16,-37.90],[19.17,-39.34],[19.14,-40.50],[19.05,-42.10],[18.98,-37.11]],[[4,0],[0,1],[1,2],[2,3]]),
+ C('capricornus','Capricornio','Capricornus','Capricorno',[[20.30,-12.54],[20.35,-14.78],[21.10,-17.23],[21.67,-16.66],[21.78,-16.13],[21.45,-22.41],[20.48,-17.81]],[[0,1],[1,6],[6,2],[2,5],[5,3],[3,4],[4,0]]),
+ C('aquarius','Acuario','Aquarius','Acquario',[[22.10,-0.32],[21.53,-5.57],[22.36,-1.39],[22.48,-0.02],[22.88,-7.58],[23.24,-6.05],[22.91,-15.82]],[[1,0],[0,2],[2,3],[2,4],[4,5],[4,6]]),
+ C('pisces','Piscis','Pisces','Pesci',[[23.67,5.63],[23.45,6.38],[23.29,3.28],[23.66,1.26],[23.99,6.86],[1.05,7.89],[2.04,2.76],[1.76,9.16],[1.52,15.35]],[[0,1],[1,2],[2,3],[3,4],[4,0],[4,5],[5,6],[6,7],[7,8]]),
+ C('piscisaustrinus','Pez Austral','Piscis Austrinus','Pesce Australe',[[22.96,-29.62],[22.53,-32.35],[22.14,-32.99],[21.75,-33.03],[21.80,-30.90]],[[0,1],[1,2],[2,3],[3,4],[4,0]])
+);
+// Views are different approximate night times; each displays a curated subset
+// of stars so closely spaced patterns aren't competing for the same clicks.
+const skyViews={
+ northsummer:[
+  {lst:18,ids:[...skySets.northsummer]},
+  {lst:15,ids:['ursamajor','ursaminor','bootes','coronaborealis','draco','virgo','libra']},
+  {lst:21,ids:['cepheus','cassiopeia','pegasus','delphinus']},
+  {lst:21,ids:['andromeda','sagitta','ophiuchus','capricornus']}],
+ northwinter:[
+  {lst:6,ids:['orion','taurus','gemini','canismajor']},
+  {lst:3,ids:['cassiopeia','andromeda','perseus','aries','triangulum','ursaminor','pisces']},
+  {lst:9,ids:['ursamajor','leo','draco','lepus']},
+  {lst:8,ids:['auriga','cancer','canisminor']}],
+ southsummer:[
+  {lst:6,ids:['orion','carina','columba','puppis']},
+  {lst:3,ids:['dorado','hydrus','tucana','phoenix','pictor']},
+  {lst:9,ids:['vela','volans','musca','canisminor','leo','cancer']},
+  {lst:6,ids:['reticulum','canismajor','lepus']}],
+ southwinter:[
+  {lst:18,ids:[...skySets.southwinter]},
+  {lst:15,ids:['lupus','libra','virgo','musca','triangulumaustrale','ophiuchus']},
+  {lst:21,ids:['coronaaustralis','grus','tucana','delphinus']},
+  {lst:21,ids:['piscisaustrinus','phoenix','aquarius','capricornus']}]
+};
+for(const k of Object.keys(skySets))skySets[k]=[...new Set(skyViews[k].flatMap(v=>v.ids))];
